@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Lumen Design System — tokens from lumen-brand-design-system
+   Tailwind v4 CSS-first theme configuration.
+   ============================================================ */
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-mono: "SF Mono", Monaco, monospace;
+
+  /* Primary — extracted from the brand gradient */
+  --color-midnight: #0b1437; /* Focus    */
+  --color-indigo: #1b2a6b;   /* Trust    */
+  --color-signal: #2f6bff;   /* Clarity (primary action) */
+  --color-teal: #14b8c4;     /* Momentum */
+  --color-aqua: #2dd4bf;     /* Growth   */
+  --color-amber: #fbbf24;    /* Confidence */
+  --color-gold: #fcd34d;     /* Arrival  */
+
+  /* Neutral UI foundation */
+  --color-ink: #0f1b33;      /* Primary text   */
+  --color-slate: #64748b;    /* Secondary text */
+  --color-mist: #f1f5f9;     /* Backgrounds    */
+  --color-truewhite: #ffffff;
+  --color-trueblack: #0a0a0a;
+
+  /* Semantic, theme-reactive tokens (light defaults; overridden in html.dark).
+     The app (dashboard + auth) uses these so it can switch light/dark. */
+  --color-canvas: #f1f5f9;   /* page background      */
+  --color-surface: #ffffff;  /* cards / panels       */
+  --color-elevated: #ffffff; /* raised surfaces      */
+  --color-content: #0f1b33;  /* primary text         */
+  --color-muted: #64748b;    /* secondary text       */
+  --color-border: rgba(15, 27, 51, 0.08);
+
+  /* Functional */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #dc2626;
+  --color-info: #0ea5e9;
+
+  /* Type scale — 1.25 modular, 16px base */
+  --text-display: 4.768rem;
+  --text-display--line-height: 1.05;
+  --text-h1: 3.815rem;
+  --text-h1--line-height: 1.1;
+  --text-h2: 3.052rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 2.441rem;
+  --text-h3--line-height: 1.2;
+  --text-h4: 1.953rem;
+  --text-h4--line-height: 1.25;
+  --text-h5: 1.563rem;
+  --text-h5--line-height: 1.3;
+  --text-h6: 1.25rem;
+  --text-h6--line-height: 1.4;
+
+  /* Border radius tokens */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 1rem;
+
+  /* Signature easing */
+  --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The signature brand gradient — the single source of truth for
+   hero surfaces, signature CTAs, and brand moments. */
+@utility bg-brand-gradient {
+  background: linear-gradient(
+    135deg,
+    #0b1437 0%,
+    #1b2a6b 16%,
+    #2f6bff 38%,
+    #14b8c4 58%,
+    #2dd4bf 72%,
+    #fbbf24 90%,
+    #fcd34d 100%
+  );
+}
+
+/* Gradient text for accent headline fragments */
+@utility text-brand-gradient {
+  background: linear-gradient(120deg, #2f6bff 0%, #14b8c4 40%, #fbbf24 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Dark theme — overrides the semantic tokens. The brand gradient deepens and the
+   amber→gold arrival hues are preserved, a nod to "the lights coming back on." */
+html.dark {
+  --color-canvas: #070d20;
+  --color-surface: #0f1830;
+  --color-elevated: #16204a;
+  --color-content: #e7ecf7;
+  --color-muted: #93a1ba;
+  --color-border: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-content);
+    background: var(--color-canvas);
+  }
+  /* Tabular figures everywhere numerics appear */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Visible, high-contrast focus ring (Signal Blue) — never removed */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Border Beam — traveling light along the primary CTA / Scanning card */
+@keyframes border-beam {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Animated grid / aurora drift for ambient surfaces */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, -3%, 0) scale(1.05); }
+}
+
+/* Respect reduced motion — disable beams, parallax, non-essential motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
