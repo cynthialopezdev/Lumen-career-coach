@@ -18,15 +18,15 @@ steps use **Vercel** (free, simplest), with Netlify notes alongside. ~10 minutes
    - **Framework preset:** Vite
    - **Build command:** `npm run build`
    - **Output directory:** `dist`
-   - **Root directory:** `lumen-landing` (since the app lives in that subfolder)
+   - **Root directory:** leave as the repo root (the app's `package.json` is at the root)
 4. Under **Environment Variables**, add (same values as `.env.local`):
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 5. **Deploy.** You'll get a `https://your-app.vercel.app` URL.
 
 ### Netlify instead
-Same idea: New site from Git → base directory `lumen-landing`, build `npm run build`,
-publish `dist`, add the two env vars. The `_redirects` file handles routing.
+Same idea: New site from Git → build `npm run build`, publish `dist`, add the two env
+vars. The `_redirects` file handles routing.
 
 ## One Supabase setting for production
 
