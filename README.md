@@ -1,5 +1,7 @@
 # Lumen
 
+**🔗 Live demo: [lumen-career-coach.vercel.app](https://lumen-career-coach.vercel.app/)**
+
 **Lumen is an AI-powered career coach for CS students and new grads** — it scans a
 resume against a job description, shows exactly what's breaking the application
 (ATS keyword match, formatting, skill gaps), and coaches the user through mock
